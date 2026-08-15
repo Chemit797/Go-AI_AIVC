@@ -25,6 +25,11 @@ class ModelConfig:
     epochs: int
     seed: int
     device: str
+    response_rank: int
+    calibration_rank: int
+    absolute_weight: float
+    background_weight: float
+    response_weight: float
 
 
 @dataclass(frozen=True)
@@ -76,6 +81,17 @@ def load_config(path: str | Path) -> BaselineConfig:
     dropout = float(model["dropout"])
     if not 0.0 <= dropout < 1.0:
         raise ValueError("model.dropout must be in [0, 1)")
+    loss_weights = (
+        float(model.get("absolute_weight", 0.25)),
+        float(model.get("background_weight", 1.0)),
+        float(model.get("response_weight", 1.0)),
+    )
+    if min(loss_weights) < 0:
+        raise ValueError("branch-model loss weights must be non-negative")
+    response_rank = int(model.get("response_rank", 64))
+    calibration_rank = int(model.get("calibration_rank", 16))
+    if min(response_rank, calibration_rank) <= 0:
+        raise ValueError("branch-model ranks must be positive")
 
     return BaselineConfig(
         path=config_path,
@@ -92,6 +108,11 @@ def load_config(path: str | Path) -> BaselineConfig:
             epochs=int(model["epochs"]),
             seed=int(model["seed"]),
             device=str(model["device"]),
+            response_rank=response_rank,
+            calibration_rank=calibration_rank,
+            absolute_weight=loss_weights[0],
+            background_weight=loss_weights[1],
+            response_weight=loss_weights[2],
         ),
         features=FeatureConfig(chemical_hash_dim=int(features["chemical_hash_dim"])),
         runtime=RuntimeConfig(runs_dir=_resolve(config_dir, str(runtime["runs_dir"]))),

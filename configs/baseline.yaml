@@ -11,6 +11,12 @@ model:
   epochs: 50
   seed: 42
   device: auto
+  # Initial three-branch model only.
+  response_rank: 64
+  calibration_rank: 16
+  absolute_weight: 0.25
+  background_weight: 1.0
+  response_weight: 1.0
 
 features:
   chemical_hash_dim: 32

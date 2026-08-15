@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "goai-virtual-cell-baseline"
-version = "0.1.0"
-description = "Reproducible document baseline for GOAI virtual-cell protein response prediction"
+version = "0.2.0"
+description = "Compact GOAI virtual-cell baselines and an interpretable three-branch model"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
