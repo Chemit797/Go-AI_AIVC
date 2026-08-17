@@ -16,6 +16,10 @@
 
 P1-P3 仍保留在代码中作为 P4 的内部消融阶段，但不作为主入口展示。
 
+### 进一步成品改进（在三分支架构之上）
+
+在三分支架构上继续迭代的成品模型与完整实现，请前往 [Go-AI-Optimal](https://github.com/Chemit797/Go-AI-Optimal) 查看。
+
 ## 三分支模型
 
 直接回归完整蛋白质组时，模型容易把基础丰度、测量偏差和药物响应混在一起。三分支模型显式拆开这三类信号：
@@ -102,7 +106,6 @@ pytest
 configs/                 运行配置
 docs/baseline_method.md  Baseline 细节
 docs/branch_model.md     三分支模型说明
-docs/xiaohongshu.md      配套小红书文案
 src/goai_baseline/       训练、推理与评测代码
 tests/                   小数据单元与端到端测试
 ```
